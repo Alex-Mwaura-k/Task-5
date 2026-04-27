@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON Contact Manager</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="bg-image"></div>
+    <div class="app-container">
+        <header>
+            <h1>Contact Manager</h1>
+            <p>Manage Contacts efficiently</p>
+        </header>
+        <main class="grid-layout">
+            <div class="table-column">
+                <section class="card table-card">
+                    <h2>Added Contacts</h2>
+                    <div class="table-responsive">
+                        <table id="contactTable">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone Number</th>
+                                    <th>Remove</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableBody">
+                                </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+            <div class="forms-column">
+                <section class="card">
+                    <h2>Add New Contact</h2>
+                    <form id="addContactForm" novalidate>
+                        <div class="input-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" placeholder="Full Name" autocomplete="name">
+                        </div>
+                        <div class="input-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" placeholder="email@gmail.com" autocomplete="email">
+                        </div>
+                        <div class="input-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" placeholder="+2547....." autocomplete="tel">
+                            <span class="error-msg" id="phoneError">Please enter a valid number with country code +.</span>
+                        </div>
+                        <button type="submit" class="btn-green">Add Contact</button>
+                    </form>
+                </section>
+                <section class="card">
+                    <h2>Remove Contact</h2>
+                    <p class="text-muted">Specify the exact name to delete</p>
+                    
+                    <div class="input-group search-group relative-group">
+                        <input type="text" id="removeNameInput" placeholder="Enter name or number..." autocomplete="off">
+                        <button id="removeBtn" class="btn-danger">Delete</button>
+                        <div id="searchSuggestions" class="suggestions-box hidden"></div>
+                    </div>
+                    
+                </section>
+            </div>
+        </main>
+    </div>
+    <div id="toast" class="toast">Action successful!</div>
+    <div id="confirmModal" class="modal-overlay">
+        <div class="modal-card card">
+            <h2>Confirm Deletion</h2>
+            <p>Are you sure you want to delete <strong id="deleteTargetName"></strong>?</p>
+            <div class="modal-actions">
+                <button id="cancelDelete" class="btn-secondary">Cancel</button>
+                <button id="confirmDeleteBtn" class="btn-danger">Yes, Delete</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
